@@ -22,7 +22,9 @@ body{display:flex;align-items:center;justify-content:center;font-family:var(--ui
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 
-.stage{position:absolute;left:50%;top:0;bottom:0;width:390px;margin-left:-195px}
+.stage{position:absolute;left:50%;top:0;width:390px;height:var(--sth,844px);margin-left:-195px;transform-origin:50% 0;transform:scale(var(--sh,1));transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .4s}
+#app:not(.s-home) .stage{transform:scale(var(--sp,1))}
+#app.nohdr:not(.s-home) .stage{opacity:0;pointer-events:none}
 #app{position:relative;width:390px;height:844px;flex:none;overflow:hidden;background:var(--bg);
   border-radius:44px;box-shadow:0 0 0 10px #111c2b,0 30px 80px #000a;transform-origin:center}
 .notch{position:absolute;top:10px;left:50%;width:120px;height:30px;margin-left:-60px;border-radius:20px;background:#000;z-index:20}
@@ -60,14 +62,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-of
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 
 /* panel */
-#panel{position:absolute;left:0;right:0;top:238px;bottom:0;z-index:8;border-radius:36px 36px 0 0;
+#panel{position:absolute;left:0;right:0;top:var(--pt,238px);bottom:0;z-index:8;border-radius:36px 36px 0 0;
   background:linear-gradient(180deg,#0C2B4A,#061829);box-shadow:0 -6px 30px #0006;
   transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.9,.25,1)}
 #app:not(.s-home):not(.s-ds) #panel{transform:none}
 .grab{position:absolute;z-index:3;top:0;left:50%;width:140px;height:34px;margin-left:-70px}
 .grab::before{content:"";position:absolute;top:10px;left:31px;width:78px;height:4px;border-radius:2px;background:#ffffff40;transition:background .2s}
 .grab:hover::before{background:#ffffff88}
-.back{position:absolute;z-index:7;left:20px;top:72px;opacity:0;pointer-events:none;transition:opacity .4s,background .2s,transform .15s}
+.back{position:absolute;z-index:7;left:calc(var(--ox,0px) + 20px);top:var(--bt,72px);opacity:0;pointer-events:none;transition:opacity .4s,background .2s,transform .15s}
 #app:not(.s-home):not(.s-ds) .back{opacity:1;pointer-events:auto}
 .view{position:absolute;inset:0;padding:36px var(--ox,0px) 34px;overscroll-behavior:contain;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .4s}
 .view::-webkit-scrollbar{display:none}.view>*{flex:none}
@@ -134,8 +136,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-of
 /* unplug */
 #vUnplug,#vHabits{padding-top:0}
 .ringwrap{display:block;width:148px;height:148px;margin:74px auto 0}
-.link{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;min-height:44px;margin:14px auto 0;padding:0 20px;border-radius:22px;font-size:13px;font-weight:600;color:#7aa2f0;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:var(--glass-edge)}
+.link{display:block;width:max-content;margin:16px auto 0;padding:0;font-size:13px;font-weight:500;color:#7aa2f0;background:none;box-shadow:none}
 #step{display:none;align-items:center;justify-content:center;gap:14px;margin-top:16px;height:24px;font-size:12px;color:var(--ink)}
+.chg{display:grid;place-items:center;height:32px;margin-top:12px}.chg>*{grid-area:1/1}.chg .link,.chg #step{margin:0}
 #step.on{display:flex}#step.on~.link{display:none}
 #step button{width:26px;height:26px;border-radius:50%;background:#0a2a4c;color:#fff;font-size:16px;line-height:1}
 #step .ok{font-size:12px;color:#7aa2f0;width:auto;background:none}
@@ -158,7 +161,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-of
 .stp .ok{width:auto;font-size:12px;color:#7aa2f0;background:none}
 .stp span{min-width:44px;text-align:center}
 .stp.pop{position:absolute;z-index:3;right:22px;top:50%;transform:translateY(-50%);padding:5px 12px;border-radius:30px;background:#0b2a4a;box-shadow:0 6px 18px #0007,inset 0 0 0 1px #ffffff18}
-.hrow .link{margin:2px 0 0;padding:0 16px}
+.hrow .link{margin:4px 0 0;text-align:left}
 .rw{display:block;width:42px;height:42px;border-radius:50%;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 .bub{position:absolute;left:38px;top:-17px;z-index:2;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s;padding:8px 22px;border-radius:16px;background:#173a68;color:#dfe8ff;font-size:11px;white-space:nowrap;box-shadow:0 4px 12px #0005}
 .rw:focus-visible .bub,.rw.show .bub{opacity:1;transform:none}
@@ -224,9 +227,9 @@ button{transition:background .2s,filter .2s,transform .15s,opacity .2s,box-shado
 @media (hover:hover){.tabs button:not(.on):hover{transform:scale(1.05);background:rgba(255,255,255,.12);color:#fff}}
 .tabs button:not(.on).is-hover{transform:scale(1.05);background:rgba(255,255,255,.12);color:#fff}
 .tabs button:not(.on):active,.tabs button:not(.on).is-active{transform:scale(.96)}
-@media (hover:hover){.link:hover{transform:scale(1.05);color:#a9c2f5;background:var(--glass-hi)}}
-.link.is-hover{transform:scale(1.05);color:#a9c2f5;background:var(--glass-hi)}
-.link:active,.link.is-active{transform:scale(.97);background:rgba(255,255,255,.26)}
+@media (hover:hover){.link:hover{transform:scale(1.05);color:#a9c2f5}}
+.link.is-hover{transform:scale(1.05);color:#a9c2f5}
+.link:active,.link.is-active{transform:scale(.97);opacity:.65}
 @media (hover:hover){.rb:hover{transform:scale(1.06);background:var(--glass-hi)}}
 .rb.is-hover{transform:scale(1.06);background:var(--glass-hi)}
 .rb:active,.rb.is-active{transform:scale(.94);background:rgba(255,255,255,.26)}
@@ -272,7 +275,6 @@ button:disabled,button.is-disabled{opacity:.35;cursor:not-allowed;pointer-events
   <h1 class="logo">thriive</h1>
 
   <button class="word im" id="wMood" tabindex="-1" aria-hidden="true">mood</button>
-  <button class="back rb" id="back" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="#e9d5f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg></button>
   <button class="blob im" id="bMood" aria-label="Mood"></button>
 
   <button class="word iu" id="wUnplug" tabindex="-1">unplug</button>
@@ -282,6 +284,7 @@ button:disabled,button.is-disabled{opacity:.35;cursor:not-allowed;pointer-events
   <button class="rb" id="bDs" aria-label="Open design system"><svg viewBox="0 0 18 18" fill="none" stroke="#e9d5f7" stroke-width="1.6" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg></button>
   </div>
 
+  <button class="back rb" id="back" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="#e9d5f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg></button>
   <section id="panel" aria-label="Mood tracker">
     <button class="grab" id="grab" aria-label="Close panel"></button>
 
@@ -323,8 +326,8 @@ button:disabled,button.is-disabled{opacity:.35;cursor:not-allowed;pointer-events
         <circle cx="70" cy="70" r="29" fill="#1d2858"/>
         <text id="ringNum" x="70" y="78" text-anchor="middle" fill="#fff" font-size="21" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif">10</text>
       </svg>
-      <div id="step"><button id="minus" aria-label="Less time">&minus;</button><span id="minOut">10 min</span><button id="plus" aria-label="More time">+</button><button class="ok" id="stepOk">done</button></div>
-      <button class="link" id="chg">+ change time</button>
+      <div class="chg"><div id="step"><button id="minus" aria-label="Less time">&minus;</button><span id="minOut">10 min</span><button id="plus" aria-label="More time">+</button><button class="ok" id="stepOk">done</button></div>
+      <button class="link" id="chg">+ change time</button></div>
       <button class="go" id="startBtn">Start</button>
       <div class="tabs c" id="utabs"><button data-u="pickups" class="on">Pickups</button><button data-u="notifications">Notifications</button><button data-u="media">Media</button></div>
       <div id="utab"></div>
@@ -563,7 +566,7 @@ function buildDS(){
     ${stRow('Secondary',(c,d)=>`<button class="go stop${c}"${d}>Stop</button>`)}
     ${stRow('Ghost',(c,d)=>`<button class="ghost${c}"${d}>Test a pickup</button>`)}
     ${stRow('Tab',(c,d)=>`<div class="tabs"><button class="${c}"${d}>Monthly</button></div>`,[...ST5.slice(0,4),['Selected','on'],ST5[4]])}
-    ${stRow('Link button',(c,d)=>`<button class="link${c}"${d}>+ change</button>`)}
+    ${stRow('Text link',(c,d)=>`<button class="link${c}"${d}>+ change</button>`)}
     ${stRow('Round button',(c,d)=>`<button class="rb${c}"${d} aria-label="Back">${chev}</button>`)}
     ${stRow('Stepper',(c,d)=>`<div class="stp"><button class="${c}"${d}>&minus;</button></div>`)}
     ${stRow('Toggle',(c,d)=>`<button class="sw${c}" role="switch" aria-checked="false"${d} aria-label="Toggle"></button>`,[['Off',''],['On','" aria-checked="true'],['Hover',' is-hover'],['Pressed',' is-active'],['Disabled',' is-disabled']])}</section>`;
@@ -582,7 +585,7 @@ function buildDS(){
   <section class="dsS"><h3>Buttons &amp; controls</h3><p>Pills and circles on dark blue, one gradient for the primary action.</p>
     <h4>Primary · Secondary · Ghost</h4><div class="demo"><button class="go">Start</button><button class="go stop">Stop</button><button class="ghost">Test a pickup</button></div>
     <h4>Tabs</h4><div class="demo"><div class="tabs"><button class="on">Weekly</button><button>Monthly</button><button>Yearly</button></div></div>
-    <h4>Link button · Round button</h4><div class="demo"><button class="link">+ change time</button><button class="rb" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="#e9d5f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg></button></div>
+    <h4>Text link · Round button</h4><div class="demo"><button class="link">+ change time</button><button class="rb" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="#e9d5f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4l-6 6 6 6"/></svg></button></div>
     <h4>Stepper</h4><div class="demo"><div class="stp"><button>&minus;</button><span>10 min</span><button>+</button><button class="ok">done</button></div></div>
     <h4>Toggle</h4><div class="demo"><button class="sw" role="switch" aria-checked="true" aria-label="On"></button><button class="sw" role="switch" aria-checked="false" aria-label="Off"></button></div>
     <h4>Range slider</h4><div class="dtr"><div class="dfl"></div><div class="dth" style="left:18%;border-color:var(--violet)"></div><div class="dth" style="left:70%"></div></div></section>
@@ -617,12 +620,17 @@ $('#dsBack').addEventListener('click',()=>{go('home');$('#ds').setAttribute('ari
 $('#dsBody').addEventListener('click',e=>{const s=e.target.closest('.sw');if(s)s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true');
   const b=e.target.closest('.tabs button');if(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}});
 
-/* phones: fill the whole screen. Scale so the whole design fits (no inner scrolling), extra room is filled with the app background */
+/* phones: fill the screen width. When the viewport is short (browser toolbars) the header block shrinks / hides so the sheet keeps full-size content. */
 function fit(){
-  const vw=innerWidth,vh=innerHeight;let k,W=390,H=844;
-  if(vw<=500){k=Math.min(vw/390,vh/844);W=vw/k;H=vh/k;app.classList.add('full')}
-  else{k=Math.min(1,(vw-20)/390,(vh-20)/844);app.classList.remove('full')}
-  app.style.width=W+'px';app.style.height=H+'px';app.style.setProperty('--ox',(W-390)/2+'px');app.style.transform=`scale(${k})`;
+  const vw=innerWidth,vh=innerHeight,MINH=670;let k,W=390,H=844,pt=238,sh=1,sp=1,nohdr=false;
+  if(vw<=500){
+    k=Math.min(vw/390,vh/MINH);W=vw/k;H=vh/k;
+    pt=Math.max(64,Math.min(238,H-606));sp=pt/238;sh=Math.min(1,H/760);nohdr=pt<120;app.classList.add('full');
+  }else{k=Math.min(1,(vw-20)/390,(vh-20)/844);app.classList.remove('full')}
+  const bt=nohdr?Math.max(6,(pt-46)/2):94*sp-23;
+  app.classList.toggle('nohdr',nohdr);
+  app.style.width=W+'px';app.style.height=H+'px';app.style.transform=`scale(${k})`;
+  [['--ox',(W-390)/2+'px'],['--pt',pt+'px'],['--sh',sh],['--sp',sp],['--sth',(H/sh)+'px'],['--bt',bt+'px']].forEach(([n,v])=>app.style.setProperty(n,v));
 }
 addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();renderWeek();
 </script>
